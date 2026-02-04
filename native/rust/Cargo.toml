@@ -1,0 +1,22 @@
+[package]
+name = "backtester-native"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance native extensions for event-driven backtester"
+authors = ["Nikolay"]
+
+[lib]
+name = "_backtester"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.20", features = ["extension-module"] }
+numpy = "0.20"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+
+[profile.dev]
+opt-level = 1
